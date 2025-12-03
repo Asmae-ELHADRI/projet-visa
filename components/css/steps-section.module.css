@@ -1,0 +1,40 @@
+.stepsHeader p {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 25px;
+    font-weight: bold;
+}
+.stepImage img {
+    width: 55%;
+    margin: auto;
+}
+.stepText {
+    text-align: center;
+    padding: 15px 45px;
+}
+.stepText {
+    text-align: center;
+    padding: 15px 45px;
+}
+.stepItem {
+    margin-bottom: 30px;
+}
+.stepItem p:nth-child(1) {
+    font-weight: bold;
+    font-size: larger;
+}
+.stepItem p:nth-child(2) {
+    color: gray;
+}
+.stepsContainer {
+    margin-top: 25px;
+}
+
+@media (min-width: 800px) {
+    .stepImage img {
+        width: 45%;
+    }
+    .stepsContainer {
+        display: flex;
+    }
+}
