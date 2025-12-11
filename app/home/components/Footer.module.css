@@ -1,0 +1,275 @@
+/* Footer stylesheet - adapted for CSS Modules */
+:root {
+  /* Primary and accent (hex values provided by user) */
+  --primary: #33cc6b;
+  /* main brand color */
+  --accent: #f5c73d;
+  /* accent color */
+
+  /* Background and text tuned for contrast */
+  --bg: #ffffff;
+  /* deep navy background */
+  --text: #e8ebee;
+  --muted: #afb8c0;
+
+  /* Wave shades (hex) - layered darker tones */
+  --wave1: #2d6c12;
+  --wave2: #138e19ad;
+  --wave3: #165f00;
+
+
+
+  /* Icon & link colors */
+  --icon-bg: rgba(245, 199, 61, 0.14);
+  /* accent @ 14% */
+  --icon-hover: rgba(245, 199, 61, 0.22);
+  /* accent @ 22% */
+  --link-color: #ffffff;
+}
+
+.footer {
+  position: relative;
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  padding: 40px 20px 60px;
+  box-sizing: border-box;
+  /* Added background context if needed, though 'body' has it */
+  z-index: 10;
+}
+
+.background {
+  position: absolute;
+  overflow: hidden;
+  z-index: -1;
+  left: 50%;
+  right: 0;
+  transform: translateX(-50%);
+  bottom: -50px;
+  width: 150vw;
+  height: 1000px;
+}
+
+.footerContent {
+  margin-top: 100px;
+  padding-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 3;
+  /* ensure content is visibly above waves */
+  transform: translateY(-20px);
+  /* lift slightly above the animated waves */
+  width: 100%;
+  /* Ensure it takes width */
+  max-width: 1200px;
+}
+
+.socials {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.socialsLink {
+  background: var(--icon-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  /* Larger icons */
+  height: 52px;
+  border-radius: 50%;
+  color: var(--link-color);
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.socialsLink:hover,
+.socialsLink:focus {
+  background: var(--icon-hover);
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(2, 6, 12, 0.45);
+}
+
+/* Facebook */
+.facebook:hover,
+.facebook:focus {
+  background: #1877f2;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgb(24, 124, 255);
+}
+
+/* X (Twitter) */
+.x:hover,
+.x:focus {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgb(0, 0, 0);
+}
+
+/* Instagram */
+.instagram:hover,
+.instagram:focus {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgb(224, 149, 51);
+}
+
+/* LinkedIn */
+.linkedin:hover,
+.linkedin:focus {
+  background: #0a66c2;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgb(10, 102, 194);
+}
+
+.links {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+  gap: 14px;
+}
+
+.links li+li {
+  margin-left: 14px;
+}
+
+.linksLink {
+  margin-top: 2px;
+  color: var(--link-color);
+  text-decoration: none;
+  opacity: 1;
+  font-weight: 500;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  transition: color 160ms ease, transform 160ms ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.logo {
+  /* Logo text larger */
+  font-size: 48px;
+  font-weight: bold;
+  font-family: Georgia, serif;
+  color: #0F392B;
+  margin-bottom: 8px;
+}
+
+.linksLink:hover,
+.linksLink:focus {
+  transform: translateY(-4px);
+  color: #ffffff;
+}
+
+
+
+.wavesSvg {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-60%) scaleY(3.2) scaleX(2.25);
+  transform-origin: bottom;
+  pointer-events: none;
+  width: 100%;
+  height: 480px;
+}
+
+.wave {
+  transform-origin: center;
+}
+
+.wave1 {
+  animation: waveMove 5s linear infinite alternate-reverse;
+  fill: var(--wave1) !important;
+  opacity: 0.92;
+}
+
+.wave2 {
+  animation: waveMove 9s linear infinite reverse;
+  fill: var(--wave2) !important;
+  opacity: 0.78;
+}
+
+.wave3 {
+  animation: waveMove 7s linear infinite;
+  fill: var(--wave3) !important;
+  opacity: 0.6;
+}
+
+@keyframes waveMove {
+  0% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(-6%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .wave1,
+  .wave2,
+  .wave3 {
+    animation: none;
+  }
+}
+
+
+
+/* Enhancing Icon Size */
+.socialsLink {
+  background: var(--icon-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  /* Increased from 44px */
+  height: 52px;
+  /* Increased from 44px */
+  border-radius: 50%;
+  color: var(--link-color);
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* Clarity for Links */
+.linksLink {
+  margin-top: 2px;
+  color: #ffffff;
+  /* Pure white for clarity */
+  text-decoration: none;
+  opacity: 0.95;
+  /* Increased opacity */
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  /* Better readability */
+  transition: color 160ms ease, transform 160ms ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-family: inherit;
+}

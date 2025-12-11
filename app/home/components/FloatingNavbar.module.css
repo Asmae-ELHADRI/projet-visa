@@ -1,0 +1,44 @@
+.navbarLinks {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.navbarLinks a {
+    position: relative;
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: #1e1e1e;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 5px 0;
+    transition: all 0.3s ease;
+}
+
+.navbarLinks a::before {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, #245a15, #ffbf00);
+    transition: width 0.4s ease, opacity 0.3s ease;
+    border-radius: 10px;
+    opacity: 0;
+}
+
+.navbarLinks a:hover,
+.navbarLinks a.activeLink {
+    color: #245a15;
+    transform: translateY(-2px);
+}
+
+.navbarLinks a:hover::before,
+.navbarLinks a.activeLink::before {
+    width: 100%;
+    opacity: 1;
+}
