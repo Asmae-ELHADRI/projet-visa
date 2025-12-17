@@ -59,11 +59,16 @@ export default function FloatingNavbar() {
                     />
 
                     {/* Brand Logo */}
-                    <div className="cursor-pointer flex items-center gap-3 relative z-10 transition-transform hover:scale-105 duration-300">
-                        <span className="font-serif font-black text-xl tracking-wide text-[#0F392B] drop-shadow-sm">
-                            visa<span className="text-[#D4AF37]">.ma</span>
-                        </span>
-                    </div>
+                    <img
+                        src="/images/steps/logo.png"
+                        alt=".net"
+                        style={{
+                            width: "70px",
+                            height: "auto",
+                            objectFit: "contain",
+                        }}
+                    />
+
 
                     {/* Navigation Items - CSS Styled */}
                     <div className={styles.navbarLinks}>

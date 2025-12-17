@@ -7,6 +7,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import styles from "./GetStartedButton.module.css";
 import Footer from "./Footer";
 import FloatingNavbar from "./FloatingNavbar";
+import Carousel3DSteps from "./Carousel3DSteps";
 
 
 // Component pour animer le texte lettre par lettre
@@ -248,6 +249,7 @@ export default function LandingPage() {
                         <h2 className="text-4xl md:text-5xl font-serif text-[#0F392B] mb-4">The <span className="italic text-[#D4AF37]">Process</span></h2>
                         <p className="text-gray-500">Three steps to your destination. Simplified, refined, and efficient.</p>
                     </div>
+                    <Carousel3DSteps />
                 </div>
             </section>
 
@@ -300,8 +302,8 @@ export default function LandingPage() {
                                             viewport={{ once: true }}
                                             transition={{ duration: 0.5, delay: item.delay }}
                                         >
-                                            <div className="w-10 h-10 rounded-full bg-[#f5c73d]/10 flex items-center justify-center border border-[#f5c73d]/30">
-                                                <CheckCircle2 className="w-5 h-5 text-[#f5c73d]" />
+                                            <div className="w-7 h-7 rounded-full border-2 border-[#D4AF37] flex items-center justify-center flex-shrink-0">
+                                                <div className="w-2 h-2 rounded-full bg-[#D4AF37]" />
                                             </div>
                                             {item.text}
                                         </motion.li>
